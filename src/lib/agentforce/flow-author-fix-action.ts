@@ -191,7 +191,9 @@ export function buildPrompt(relPath: string, findings: CodeAnalyzerDiagnostic[])
     }
     lines.push('',
         `Follow the skill's Code Analyzer reference: repair Auto findings, ask me about Decision findings, ` +
-        `report Prerequisite findings, and rescan the file after repairing. Do not deploy or activate anything.`);
+        `report Prerequisite findings, and rescan the file after repairing. Do not deploy or activate anything.`,
+        'Use each finding’s llmFixGuidance, when present, to confirm the issue in the current XML and choose a correction. ' +
+        'Use the finding message and the skill reference when guidance is absent.');
     return lines.join('\n');
 }
 
@@ -209,6 +211,9 @@ export function buildContext(relPath: string, absPath: string, findings: CodeAna
         const loc = v.locations[v.primaryLocationIndex];
         lines.push(`- rule: ${sanitize(v.rule)}; element: "${sanitize(loc?.comment ?? '')}"; line: ${Number(loc?.startLine ?? 0)}; severity: ${Number(v.severity)}`);
         lines.push(`  message: "${sanitize(v.message)}"`);
+        if (v.llmFixGuidance?.trim()) {
+            lines.push(`  llmFixGuidance: "${sanitize(v.llmFixGuidance)}"`);
+        }
     }
     return lines.join('\n');
 }
