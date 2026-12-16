@@ -16,7 +16,7 @@ export type Violation = {
     rule: string;
     engine: string;
     message: string;
-    llmFixGuidance?: string;
+    metadata?: Record<string, unknown>;
     severity: number;
     locations: CodeLocation[];
     primaryLocationIndex: number;

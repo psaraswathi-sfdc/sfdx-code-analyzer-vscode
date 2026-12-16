@@ -9,7 +9,7 @@ describe('Flow Author Fix context', () => {
             CodeAnalyzerDiagnostic.create({
                 ...createSampleViolation({file, comment, startLine: 1, startColumn: 1}, 'MISSING_FAULT_PATH', 'flow-analyzer'),
                 message,
-                llmFixGuidance
+                metadata: llmFixGuidance ? {llmFixGuidance} : undefined
             }, 1);
 
         const context = buildContext('Sample.flow-meta.xml', file, [
